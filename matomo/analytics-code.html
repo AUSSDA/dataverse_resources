@@ -1,0 +1,303 @@
+<meta name="google-site-verification" content="H_PQgvhWilQDpi6CW8dEnFPnJD41dS4srdlmIF4uXsQ" />
+
+<!-- CookieConsent v3 Stylesheet -->
+<link rel="stylesheet" href="/cookieconsent/cookieconsent.css">
+
+<style>
+    #cc-main {
+        --cc-font-family: Arial, Helvetica, sans-serif;
+        --cc-bg: #ffffff;
+        --cc-primary-color: #222222;
+        --cc-secondary-color: #444444;
+        --cc-btn-primary-bg: #11897a;
+        --cc-btn-primary-color: #ffffff;
+        --cc-btn-primary-border-color: #11897a;
+        --cc-btn-primary-hover-bg: #0c6b5f;
+        --cc-btn-primary-hover-color: #ffffff;
+        --cc-btn-primary-hover-border-color: #0c6b5f;
+        --cc-btn-secondary-bg: #f5f5f5;
+        --cc-btn-secondary-color: #11897a;
+        --cc-btn-secondary-border-color: #cccccc;
+        --cc-btn-secondary-hover-bg: #e6e6e6;
+        --cc-btn-secondary-hover-color: #0c6b5f;
+        --cc-btn-secondary-hover-border-color: #bbbbbb;
+        --cc-toggle-on-bg: #11897a;
+        --cc-toggle-off-bg: #999999;
+        --cc-toggle-on-knob-bg: #ffffff;
+        --cc-toggle-off-knob-bg: #ffffff;
+        --cc-cookie-category-block-bg: #f5f5f5;
+        --cc-cookie-category-block-border: #dddddd;
+        --cc-cookie-category-block-hover-bg: #eeeeee;
+        --cc-section-border-color: #dddddd;
+        --cc-separator-border-color: #dddddd;
+        --cc-footer-bg: #f5f5f5;
+        --cc-footer-border-color: #dddddd;
+        --cc-footer-color: #444444;
+        --cc-modal-border-radius: 4px;
+        --cc-btn-border-radius: 4px;
+    }
+
+    #cc-main a {
+        color: #11897a;
+    }
+
+    #cc-main a:hover {
+        color: #0c6b5f;
+    }
+
+    #cc-main .pm__section-table td:first-child {
+        white-space: nowrap;
+    }
+
+    /* Macht die Box bis zu 400px breit, bleibt auf Mobilgeräten aber flexibel */
+    #cc-main .cm--box {
+        max-width: 400px;
+        width: calc(100% - 2rem);
+    }
+</style>
+
+<!-- Matomo Basis-Tracking (Datenschutz-optimiert für Cookieless-Fallback) -->
+<script>
+    var _paq = window._paq = window._paq || [];
+
+    /* COOKIE-CONSENT STATT TRACKING-CONSENT */
+    // Erlaubt Cookieless-Tracking von Beginn an, blockiert aber alle Cookies bis zum Opt-In.
+    _paq.push(['requireCookieConsent']);
+
+    _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
+    _paq.push(["setCookieDomain", "*.aussda.at"]); //kein cross domain cookie consent
+    _paq.push(["setDomains", ["*.aussda.at", "*.aussda.eu", "*.aussda.net", "*.aussda.org", "*.dataverse.at"]]); //domains für Matomo tracking
+    _paq.push(["setExcludedQueryParams", ["cHash", "tx_news_pi1.*"]]);
+
+    /* --- ERWEITERUNG FÜR BENUTZERDEFINIERTE DIMENSION --- */
+    // Standardmäßig Cookieless, bis CookieConsent den tatsächlichen Status übermittelt.
+    _paq.push(['setCustomDimension', 1, 'Cookieless']);
+    /* ---------------------------------------------------- */
+
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+
+    (function() {
+        // Beibehaltung der korrekten Original-URL zur Matomo-Instanz der Universität Wien
+        var u = "https://webtrafficstats.univie.ac.at/matomo/";
+
+        _paq.push(['setTrackerUrl', u + 'matomo.php']);
+        _paq.push(['setSiteId', '3']);
+
+        var d = document,
+            g = d.createElement('script'),
+            s = d.getElementsByTagName('script')[0];
+
+        g.async = true;
+        g.src = u + 'matomo.js';
+        s.parentNode.insertBefore(g, s);
+    })();
+
+    // Optimierte Funktion zur Steuerung des Matomo-Cookie-Consents
+    function handleMatomoConsent(acceptedCategories) {
+        if (acceptedCategories.includes('analytics')) {
+            /* NUTZER STIMMT ZU: Cookies aktivieren & Dimension aktualisieren */
+            _paq.push(['setCustomDimension', 1, 'Mit Cookies']);
+            _paq.push(['rememberCookieConsentGiven', 9432]); // Ablaufdauer 393 Tage für cookie mtm_cookie_consent, gleich wie _pk_id
+            _paq.push(['setCookieConsentGiven']); // Schaltet Cookies für die aktuelle Session frei
+        } else {
+            /* NUTZER LEHNT AB / WIDERRUFT: Rein cookieless tracken & Dimension aktualisieren */
+            _paq.push(['setCustomDimension', 1, 'Cookieless']);
+            _paq.push(['forgetCookieConsentGiven']); // Löscht das Matomo-Zustimmungscookie, falls vorhanden
+        }
+    }
+</script>
+
+<noscript>
+    <p>
+        <img
+            src="https://webtrafficstats.univie.ac.at/matomo/matomo.php?idsite=3&amp;rec=1"
+            style="border:0;"
+            alt=""
+        />
+    </p>
+</noscript>
+
+<!-- CookieConsent Konfiguration & Initialisierung -->
+<script type="module">
+    import '/cookieconsent/cookieconsent.umd.js';
+
+    CookieConsent.run({
+        guiOptions: {
+            consentModal: {
+                layout: "box inline",
+                position: "bottom right",
+                equalWeightButtons: true,
+                flipButtons: false
+            },
+            preferencesModal: {
+                layout: "box",
+                position: "right",
+                equalWeightButtons: true,
+                flipButtons: false
+            }
+        },
+        categories: {
+            necessary: {
+                readOnly: true
+            },
+            analytics: {}
+        },
+
+        /* Die Aktivierungs-Brücke für Matomo (Cookie-basiert) */
+        onConsent: ({ cookie }) => {
+            handleMatomoConsent(cookie.categories);
+        },
+        onChange: ({ cookie }) => {
+            handleMatomoConsent(cookie.categories);
+        },
+
+        language: {
+            default: "de",
+            autoDetect: "browser",
+            translations: {
+                de: {
+                    consentModal: {
+                        title: "Cookie-Hinweis",
+                        description: "Wir verwenden notwendige Cookies, um die Funktionalität unserer Website sicherzustellen. Mit Ihrer Einwilligung setzen wir zusätzlich das Webanalysetool Matomo ein, um die Nutzung unserer Website zu analysieren und unser Angebot zu verbessern.",
+                        acceptAllBtn: "Alle akzeptieren",
+                        acceptNecessaryBtn: "Nur notwendige Cookies",
+                        showPreferencesBtn: "Einstellungen",
+                        footer: "<a href=\"https://aussda.at/datenschutzerklaerung\">Datenschutzerklärung</a>"
+                    },
+                    preferencesModal: {
+                        title: "Cookie-Einstellungen",
+                        acceptAllBtn: "Alle akzeptieren",
+                        acceptNecessaryBtn: "Nur notwendige Cookies",
+                        savePreferencesBtn: "Auswahl speichern",
+                        closeIconLabel: "Fenster schließen",
+                        serviceCounterLabel: "Dienste",
+                        sections: [
+                            {
+                                title: "Cookie-Kategorien",
+                                description: "Wählen Sie aus, welche Cookies Sie zulassen möchten."
+                            },
+                            {
+                                title: "Notwendige Cookies<span class=\"pm__badge\">Immer aktiv</span>",
+                                description: "Diese Cookies sind für den Betrieb der Website erforderlich und können nicht deaktiviert werden.",
+                                linkedCategory: "necessary",
+                                cookieTable: {
+                                    headers: {
+                                        name: "Name",
+                                        desc: "Beschreibung"
+                                    },
+                                    body: [
+                                        {
+                                            name: "JSESSIONID",
+                                            desc: "Speichert eine eindeutige Sitzungskennung für die Dauer des Besuchs."
+                                        },
+                                        {
+                                            name: "cc_cookie",
+                                            desc: "Speichert Ihre Cookie-Einstellungen für diese Website für 7 Monate."
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                title: "Analyse-Cookies",
+                                description: "Diese Cookies ermöglichen es uns, mithilfe einer von AUSSDA selbst gehosteten Matomo-Instanz die Nutzung unserer Website zu analysieren und unser Angebot zu verbessern.",
+                                linkedCategory: "analytics",
+                                cookieTable: {
+                                    headers: {
+                                        name: "Name",
+                                        desc: "Beschreibung"
+                                    },
+                                    body: [
+                                        {
+                                            name: "_pk_id",
+                                            desc: "Speichert Informationen zur Wiedererkennung bei erneuten Besuchen für 13 Monate."
+                                        },
+                                        {
+                                            name: "_pk_ses",
+                                            desc: "Speichert temporäre Sitzungsinformationen für 30 Minuten."
+                                        },
+                                        {
+                                            name: "mtm_cookie_consent",
+                                            desc: "Speichert die erteilte Einwilligung zur Verwendung von Analyse-Cookies für 13 Monate."
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                en: {
+                    consentModal: {
+                        title: "Cookie Notice",
+                        description: "We use necessary cookies to ensure the functionality of our website. With your consent, we also use the web analytics tool Matomo to analyze how our website is used and improve our services.",
+                        acceptAllBtn: "Accept all",
+                        acceptNecessaryBtn: "Necessary cookies only",
+                        showPreferencesBtn: "Settings",
+                        footer: "<a href=\"https://aussda.at/en/privacy-policy\">Privacy Policy</a>"
+                    },
+                    preferencesModal: {
+                        title: "Cookie Settings",
+                        acceptAllBtn: "Accept all",
+                        acceptNecessaryBtn: "Necessary cookies only",
+                        savePreferencesBtn: "Save preferences",
+                        closeIconLabel: "Close window",
+                        serviceCounterLabel: "Services",
+                        sections: [
+                            {
+                                title: "Cookie Categories",
+                                description: "Choose which cookies you would like to allow."
+                            },
+                            {
+                                title: "Necessary Cookies<span class=\"pm__badge\">Always active</span>",
+                                description: "These cookies are required for the operation of the website and cannot be disabled.",
+                                linkedCategory: "necessary",
+                                cookieTable: {
+                                    headers: {
+                                        name: "Name",
+                                        desc: "Description"
+                                    },
+                                    body: [
+                                        {
+                                            name: "JSESSIONID",
+                                            desc: "Stores a unique session identifier for the duration of the visit."
+                                        },
+                                        {
+                                            name: "cc_cookie",
+                                            desc: "Stores your cookie preferences for this website for 7 months."
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                title: "Analytics Cookies",
+                                description: "These cookies allow us to analyze how our website is used and improve our services using a Matomo instance hosted by AUSSDA.",
+                                linkedCategory: "analytics",
+                                cookieTable: {
+                                    headers: {
+                                        name: "Name",
+                                        desc: "Description"
+                                    },
+                                    body: [
+                                        {
+                                            name: "_pk_id",
+                                            desc: "Stores information to recognize returning visitors for 13 months."
+                                        },
+                                        {
+                                            name: "_pk_ses",
+                                            desc: "Stores temporary session information for 30 minutes."
+                                        },
+                                        {
+                                            name: "mtm_cookie_consent",
+                                            desc: "Stores the consent given for the use of analytics cookies for 13 months."
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        disablePageInteraction: true
+    });
+</script>
